@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SN Teches | Cloud PBX Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Same CSS as wholesale.html */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --primary-lighter: #475569;
+            --secondary: #64748b;
+            --secondary-light: #94a3b8;
+            --accent: #020617;
+            --accent-light: #0f172a;
+            --success: #059669;
+            --warning: #d97706;
+            --light: #f8fafc;
+            --light-gray: #f1f5f9;
+            --gray: #94a3b8;
+            --dark-gray: #475569;
+            --dark: #0f172a;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-icon i {
+            font-size: 22px;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--dark-gray);
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-top: -2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav ul li a i {
+            font-size: 14px;
+            color: var(--secondary);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li.active a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        nav ul li.active:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            bottom: -5px;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-button:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Banner Section */
+        .page-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-banner:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><circle cx="50" cy="50" r="40" stroke="white" fill="none" stroke-width="2"/></svg>');
+            background-size: cover;
+        }
+
+        .page-banner h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .page-banner p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            background: var(--light-gray);
+            padding: 4px 16px;
+            border-radius: 50px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .section-description {
+            font-size: 18px;
+            color: var(--dark-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 25px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--dark-gray);
+        }
+
+        .feature-list li i {
+            color: var(--success);
+            font-size: 14px;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose-section {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            align-items: center;
+        }
+
+        .why-choose-content h2 {
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 30px;
+        }
+
+        .why-choose-list {
+            list-style: none;
+        }
+
+        .why-choose-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .why-choose-list li i {
+            color: var(--success);
+            font-size: 24px;
+            margin-top: 3px;
+        }
+
+        .why-choose-list li h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .why-choose-list li p {
+            color: var(--dark-gray);
+        }
+
+        .why-choose-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 80px 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular:before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 40px;
+            font-size: 12px;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .pricing-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .pricing-price {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .pricing-price span {
+            font-size: 16px;
+            color: var(--dark-gray);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--dark-gray);
+        }
+
+        .pricing-features li i {
+            color: var(--success);
+        }
+
+        .pricing-card .cta-button {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-gray);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .testimonial-info h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--dark);
+        }
+
+        .testimonial-info p {
+            font-size: 14px;
+            color: var(--dark-gray);
+        }
+
+        .testimonial-rating {
+            color: var(--warning);
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            color: var(--dark-gray);
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button-white {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 16px 36px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+            box-shadow: var(--shadow-lg);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-button-white:hover {
+            background: var(--light-gray);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Footer - Consistent with Home Page */
+        footer {
+            background: var(--dark);
+            padding: 80px 0 30px;
+            color: var(--light);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        .footer-column p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links li a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .footer-links li a i {
+            font-size: 12px;
+            color: var(--secondary-light);
+        }
+
+        .contact-info {
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: var(--gray);
+        }
+
+        .contact-item i {
+            color: var(--secondary-light);
+            font-size: 18px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .newsletter {
+            background: var(--primary-light);
+            padding: 24px;
+            border-radius: 16px;
+        }
+
+        .newsletter h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .newsletter p {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .newsletter-form input {
+            padding: 14px 16px;
+            border: 1px solid var(--secondary);
+            border-radius: 10px;
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--white);
+        }
+
+        .newsletter-form button {
+            background: var(--white);
+            color: var(--primary);
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: var(--light-gray);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--primary-light);
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .features-grid,
+            .pricing-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-choose-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-banner h1 {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px;
+                box-shadow: var(--shadow-lg);
+                flex-direction: column;
+                gap: 15px;
+                z-index: 1000;
+            }
+            
+            nav ul.show {
+                display: flex !important;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-actions .cta-button {
+                display: none;
+            }
+            
+            .features-grid,
+            .pricing-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-banner h1 {
+                font-size: 36px;
+            }
+
+            .page-banner p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo" onclick="window.location='index.html'">
+                <div class="logo-icon">
+                    <i class="fas fa-satellite-dish"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>SN Teches</h1>
+                    <p>COMMUNICATION SOLUTIONS</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="wholesale.html"><i class="fas fa-network-wired"></i> Wholesale VOIP</a></li>
+                    <li class="active"><a href="cloudpbx.html"><i class="fas fa-cloud"></i> Cloud PBX</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-phone-alt"></i> Contact Us</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="cta-button" onclick="window.location='contact.html'">
+                    <i class="fas fa-rocket"></i> Get Started
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Section -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Cloud PBX Solutions</h1>
+            <p>Modern cloud-based phone system with advanced features, mobile apps, and seamless integration for businesses of all sizes.</p>
+        </div>
+    </section>
+
+    <!-- Features Section 1 -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Cloud PBX Features</div>
+                <h2 class="section-title">Enterprise-Grade Phone System</h2>
+                <p class="section-description">Everything you need for modern business communication</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile & Desktop Apps</h3>
+                    <p>Work from anywhere with native apps for iOS, Android, Windows, and Mac.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> iOS & Android Apps</li>
+                        <li><i class="fas fa-check"></i> Windows & Mac Desktop</li>
+                        <li><i class="fas fa-check"></i> Web Browser Access</li>
+                        <li><i class="fas fa-check"></i> Softphone Integration</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>HD Video Conferencing</h3>
+                    <p>High-quality video calls and meetings with screen sharing capabilities.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Up to 100 Participants</li>
+                        <li><i class="fas fa-check"></i> Screen Sharing</li>
+                        <li><i class="fas fa-check"></i> Recording & Playback</li>
+                        <li><i class="fas fa-check"></i> Virtual Backgrounds</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Advanced Call Features</h3>
+                    <p>Professional call handling with enterprise-grade features.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Auto Attendant</li>
+                        <li><i class="fas fa-check"></i> Call Forwarding</li>
+                        <li><i class="fas fa-check"></i> Voicemail to Email</li>
+                        <li><i class="fas fa-check"></i> Call Recording</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section">
+        <div class="container">
+            <div class="why-choose-grid">
+                <div class="why-choose-image">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Cloud PBX Dashboard">
+                </div>
+                <div class="why-choose-content">
+                    <h2>Why Choose Our Cloud PBX?</h2>
+                    <ul class="why-choose-list">
+                        <li>
+                            <i class="fas fa-dollar-sign"></i>
+                            <div>
+                                <h4>Cost Effective</h4>
+                                <p>Save up to 60% compared to traditional phone systems with no hardware costs.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Scalable</h4>
+                                <p>Easily add or remove users as your business grows or changes.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Quick Setup</h4>
+                                <p>Get started in minutes with zero hardware installation.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>24/7 Support</h4>
+                                <p>Our expert team is always available to help you.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section 2 -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">More Features</div>
+                <h2 class="section-title">Powerful Business Tools</h2>
+                <p class="section-description">Integrated tools to boost your team's productivity</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Analytics & Reports</h3>
+                    <p>Comprehensive reporting to optimize your communications.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Call Analytics</li>
+                        <li><i class="fas fa-check"></i> User Activity Reports</li>
+                        <li><i class="fas fa-check"></i> Quality Metrics</li>
+                        <li><i class="fas fa-check"></i> Custom Dashboards</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Integrations</h3>
+                    <p>Seamless integration with your favorite business tools.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> CRM Integration</li>
+                        <li><i class="fas fa-check"></i> Microsoft 365</li>
+                        <li><i class="fas fa-check"></i> Google Workspace</li>
+                        <li><i class="fas fa-check"></i> Slack & Teams</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Security & Compliance</h3>
+                    <p>Enterprise-grade security to protect your communications.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> End-to-End Encryption</li>
+                        <li><i class="fas fa-check"></i> GDPR Compliant</li>
+                        <li><i class="fas fa-check"></i> HIPAA Available</li>
+                        <li><i class="fas fa-check"></i> 2FA Authentication</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Pricing Plans</div>
+                <h2 class="section-title">Simple & Transparent</h2>
+                <p class="section-description">Choose the plan that fits your business needs</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Basic</h3>
+                        <div class="pricing-price">$19<span>/user/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Up to 10 Users</li>
+                        <li><i class="fas fa-check"></i> Basic Call Features</li>
+                        <li><i class="fas fa-check"></i> Mobile & Desktop Apps</li>
+                        <li><i class="fas fa-check"></i> Email Support</li>
+                        <li><i class="fas fa-check"></i> 99.9% Uptime</li>
+                    </ul>
+                    <button class="cta-button" onclick="window.location='contact.html'">Get Started</button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Professional</h3>
+                        <div class="pricing-price">$29<span>/user/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited Users</li>
+                        <li><i class="fas fa-check"></i> Advanced Call Features</li>
+                        <li><i class="fas fa-check"></i> Video Conferencing</li>
+                        <li><i class="fas fa-check"></i> Priority Support 24/7</li>
+                        <li><i class="fas fa-check"></i> 99.99% Uptime</li>
+                        <li><i class="fas fa-check"></i> CRM Integration</li>
+                    </ul>
+                    <button class="cta-button" onclick="window.location='contact.html'">Get Started</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Enterprise</h3>
+                        <div class="pricing-price">Custom</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Custom Solutions</li>
+                        <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+                        <li><i class="fas fa-check"></i> Custom Integrations</li>
+                        <li><i class="fas fa-check"></i> 99.999% Uptime SLA</li>
+                        <li><i class="fas fa-check"></i> On-Premise Option</li>
+                        <li><i class="fas fa-check"></i> Compliance & Security</li>
+                    </ul>
+                    <button class="cta-button" onclick="window.location='contact.html'">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Testimonials</div>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-description">Trusted by businesses worldwide for reliable communication solutions.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">JD</div>
+                        <div class="testimonial-info">
+                            <h4>John Davis</h4>
+                            <p>CEO, TechStart</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">
+                        "Cloud PBX from SN Teches transformed how we communicate. Easy to set up and use!"
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ML</div>
+                        <div class="testimonial-info">
+                            <h4>Maria Lopez</h4>
+                            <p>Operations Manager</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">
+                        "The mobile app is fantastic. Our team can work from anywhere now."
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">RK</div>
+                        <div class="testimonial-info">
+                            <h4>Robert King</h4>
+                            <p>IT Director</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="testimonial-text">
+                        "Great features and excellent support. Highly recommended!"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Modernize Your Phone System?</h2>
+            <p>Join thousands of businesses that trust SN Teches for their communication needs</p>
+            <button class="cta-button-white" onclick="window.location='contact.html'">
+                <i class="fas fa-calendar-check"></i> Schedule a Demo
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer - Consistent with Home Page -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-satellite-dish"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1 style="color: white;">SN Teches</h1>
+                            <p style="color: var(--gray);">COMMUNICATION SOLUTIONS</p>
+                        </div>
+                    </div>
+                    <p>Leading provider of advanced communication solutions with global reach, reliability, and innovation at our core.</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Innovation Drive, Tech Valley, USA</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (800) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@snteches.com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="wholesale.html"><i class="fas fa-chevron-right"></i> Wholesale VOIP</a></li>
+                        <li><a href="cloudpbx.html"><i class="fas fa-chevron-right"></i> Cloud PBX</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> VoIP Wholesale</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> SIP Trunking</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Call Center Solutions</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> DID Numbers</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cloud PBX</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <div class="newsletter">
+                        <h4>Stay Updated</h4>
+                        <p>Subscribe to our newsletter for the latest updates and offers.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SN Teches. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const icon = mobileBtn.querySelector('i');
+
+        mobileBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+            if (navMenu.classList.contains('show')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
+                navMenu.classList.remove('show');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Newsletter form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const submitBtn = this.querySelector('button');
+                const originalText = submitBtn.innerHTML;
+                const input = this.querySelector('input');
+                
+                if (!input.value.includes('@')) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> Subscribed!';
+                    input.value = '';
+                    
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
